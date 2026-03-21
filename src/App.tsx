@@ -6,11 +6,13 @@ import { QuizPage } from "./pages/quiz";
 import { CodingHumorPage } from "./pages/coding-humor";
 import { SparkleCursor } from "./components/shared/sparkle-cursor";
 import { TooltipProvider } from "./components/ui/tooltip";
+import { PostHogPageview } from "./components/posthog-pageview";
 
 function App() {
   return (
     <BrowserRouter>
       <TooltipProvider>
+      <PostHogPageview />
       <SparkleCursor />
       <Routes>
         <Route path="/" element={<HomePage />} />
