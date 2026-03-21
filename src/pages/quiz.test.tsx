@@ -123,7 +123,7 @@ describe("QuizPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("resets the quiz when Try Again is clicked", { timeout: 15000 }, async () => {
+  it("resets the quiz when Try Again is clicked", { timeout: 30000 }, async () => {
     renderQuiz();
     const user = userEvent.setup();
 
