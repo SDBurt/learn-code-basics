@@ -35,7 +35,7 @@ export function WelcomeSlide({ active }: { active: boolean }) {
       </AnalogyBox>
 
       <div className="stagger-item grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-        <Card className="hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-pink-100">
+        <Card className="cursor-default border-sage-100 shadow-sm">
           <CardContent className="p-6">
             <span className="text-3xl mb-3 block">&#x1F4DD;</span>
             <h3 className="font-display font-medium text-lg mb-2">
@@ -47,7 +47,7 @@ export function WelcomeSlide({ active }: { active: boolean }) {
           </CardContent>
         </Card>
 
-        <Card className="hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-pink-100">
+        <Card className="cursor-default border-sage-100 shadow-sm">
           <CardContent className="p-6">
             <span className="text-3xl mb-3 block">&#x1F4CB;</span>
             <h3 className="font-display font-medium text-lg mb-2">

@@ -59,9 +59,8 @@ export function PathwaysSlide({ active }: { active: boolean }) {
         {paths.map((p) => (
           <Card
             key={p.title}
-            className="group hover:-translate-y-1 transition-all duration-300 hover:shadow-lg hover:shadow-pink-100 relative overflow-hidden"
+            className="cursor-default border-sage-100 shadow-sm"
           >
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-pink-300 to-sage-300 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
             <CardContent className="p-6">
               <span className="text-3xl mb-3 block">{p.icon}</span>
               <h3 className="font-display font-medium text-lg mb-2">

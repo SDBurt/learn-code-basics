@@ -169,7 +169,7 @@ export function DataTypesSlide({ active }: { active: boolean }) {
         {types.map((t) => (
           <Card
             key={t.name}
-            className={`border-l-[3px] ${t.color} hover:-translate-y-0.5 transition-all`}
+            className={`border-l-[3px] ${t.color} cursor-default`}
           >
             <CardContent className="p-4 text-center">
               <span className="text-2xl block mb-1">{t.icon}</span>

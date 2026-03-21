@@ -60,7 +60,7 @@ export function WhatYouBuildSlide({ active }: { active: boolean }) {
         {projects.map((p) => (
           <Card
             key={p.title}
-            className="text-center hover:-translate-y-1.5 hover:rotate-[-1deg] transition-all duration-400 hover:shadow-xl hover:shadow-pink-100/50"
+            className="text-center cursor-default border-sage-100 shadow-sm"
           >
             <CardContent className="p-5">
               <span className="text-4xl mb-2.5 block">{p.icon}</span>
