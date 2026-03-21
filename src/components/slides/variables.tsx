@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { SlideLayout, Overline, Blob } from "@/components/shared/slide-layout";
 import { SlideQA } from "@/components/shared/slide-qa";
 import { Button } from "@/components/ui/button";
-import { Play } from "lucide-react";
+import { Play, RotateCcw } from "lucide-react";
 
 const LINE_DESCRIPTIONS = [
   "Reading the comment (computers skip these)",
@@ -17,7 +17,7 @@ const LINE_DESCRIPTIONS = [
 function getLineStyle(lineIndex: number, currentLine: number | null) {
   if (currentLine === null) return "";
   if (lineIndex === currentLine)
-    return "bg-pink-100/80 border-l-2 border-pink-400 -mx-3 px-3";
+    return "ring-2 ring-pink-400 rounded -mx-3 px-3";
   if (lineIndex < currentLine) return "border-l-2 border-green-300 -mx-3 px-3";
   return "opacity-40";
 }
@@ -38,6 +38,7 @@ export function VariablesSlide({ active }: { active: boolean }) {
   const [showOutput, setShowOutput] = useState(false);
   const [outputText, setOutputText] = useState("");
   const [isRunning, setIsRunning] = useState(false);
+  const [focusedField, setFocusedField] = useState<"name" | "colour" | "talent" | null>(null);
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const name = tryName || "someone";
@@ -45,6 +46,13 @@ export function VariablesSlide({ active }: { active: boolean }) {
   const talent = tryTalent || "so many things";
 
   const fullOutput = `${name} loves ${colour} and is amazing at ${talent}!`;
+
+  function valueHighlight(field: "name" | "colour" | "talent") {
+    if (focusedField === null) return "rounded px-0.5 ring-2 ring-pink-300/50";
+    if (focusedField === field)
+      return "rounded px-0.5 ring-2 ring-pink-400 bg-white/80";
+    return "rounded px-0.5 opacity-40";
+  }
 
   const vars = [
     { name: "name", value: `"${name}"`, type: "text" },
@@ -149,7 +157,7 @@ export function VariablesSlide({ active }: { active: boolean }) {
         {vars.map((v) => (
           <div
             key={v.name}
-            className="relative bg-white border-2 border-pink-200 rounded-xl px-5 py-4 min-w-[140px] text-center hover:border-pink-400 hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-100/50 transition-all"
+            className="relative bg-white border-2 border-pink-200 rounded-xl px-5 py-4 min-w-[140px] text-center cursor-default"
           >
             <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-[0.72rem] font-semibold px-2.5 py-0.5 rounded-lg font-mono">
               {v.name}
@@ -171,6 +179,8 @@ export function VariablesSlide({ active }: { active: boolean }) {
             <Input
               value={tryName}
               onChange={handleInputChange(setTryName)}
+              onFocus={() => setFocusedField("name")}
+              onBlur={() => setFocusedField(null)}
               className="border-sage-200 focus-visible:ring-sage-400"
             />
           </div>
@@ -181,6 +191,8 @@ export function VariablesSlide({ active }: { active: boolean }) {
             <Input
               value={tryColour}
               onChange={handleInputChange(setTryColour)}
+              onFocus={() => setFocusedField("colour")}
+              onBlur={() => setFocusedField(null)}
               className="border-sage-200 focus-visible:ring-sage-400"
             />
           </div>
@@ -191,6 +203,8 @@ export function VariablesSlide({ active }: { active: boolean }) {
             <Input
               value={tryTalent}
               onChange={handleInputChange(setTryTalent)}
+              onFocus={() => setFocusedField("talent")}
+              onBlur={() => setFocusedField(null)}
               className="border-sage-200 focus-visible:ring-sage-400"
             />
           </div>
@@ -222,7 +236,7 @@ export function VariablesSlide({ active }: { active: boolean }) {
               <span className="syn-kw">name</span> ={" "}
               <span className="syn-str">
                 "
-                <span className="bg-pink-200/40 rounded px-0.5">{name}</span>
+                <span className={`transition-all duration-200 ${valueHighlight("name")}`}>{name}</span>
                 "
               </span>
             </div>
@@ -235,7 +249,7 @@ export function VariablesSlide({ active }: { active: boolean }) {
               <span className="syn-kw">colour</span> ={" "}
               <span className="syn-str">
                 "
-                <span className="bg-pink-200/40 rounded px-0.5">{colour}</span>
+                <span className={`transition-all duration-200 ${valueHighlight("colour")}`}>{colour}</span>
                 "
               </span>
             </div>
@@ -248,7 +262,7 @@ export function VariablesSlide({ active }: { active: boolean }) {
               <span className="syn-kw">talent</span> ={" "}
               <span className="syn-str">
                 "
-                <span className="bg-pink-200/40 rounded px-0.5">{talent}</span>
+                <span className={`transition-all duration-200 ${valueHighlight("talent")}`}>{talent}</span>
                 "
               </span>
             </div>
@@ -295,6 +309,17 @@ export function VariablesSlide({ active }: { active: boolean }) {
             <Play className="h-3.5 w-3.5" />
             Run Code
           </Button>
+          {currentLine !== null && !isRunning && (
+            <Button
+              onClick={resetState}
+              variant="outline"
+              className="gap-1.5 border-sage-300 text-sage-600 hover:bg-sage-50"
+              size="sm"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
+            </Button>
+          )}
           {statusText && (
             <span className="text-xs text-sage-500 font-medium">
               {statusText}

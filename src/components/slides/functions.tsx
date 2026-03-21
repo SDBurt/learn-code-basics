@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SlideLayout, Overline, Blob } from "@/components/shared/slide-layout";
 import { SlideQA } from "@/components/shared/slide-qa";
 import { AnalogyBox } from "@/components/shared/analogy-box";
-import { Play } from "lucide-react";
+import { Play, RotateCcw } from "lucide-react";
 
 type ExecutionStep = number | null;
 
@@ -15,9 +15,17 @@ export function FunctionsSlide({ active }: { active: boolean }) {
   const [displayedText, setDisplayedText] = useState("");
   const [executionStep, setExecutionStep] = useState<ExecutionStep>(null);
   const [isRunning, setIsRunning] = useState(false);
+  const [focusedField, setFocusedField] = useState<"name" | "style" | null>(null);
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const displayName = name || "someone";
+
+  function valueHighlight(field: "name" | "style") {
+    if (focusedField === null) return "rounded px-0.5 ring-2 ring-pink-300/50";
+    if (focusedField === field)
+      return "rounded px-0.5 ring-2 ring-pink-400 bg-white/80";
+    return "rounded px-0.5 opacity-40";
+  }
 
   const computeResult = useCallback(
     (n: string, s: "hype" | "sweet") => {
@@ -130,14 +138,14 @@ export function FunctionsSlide({ active }: { active: boolean }) {
 
     // Step 0: definition lines highlighted as group
     if (executionStep === 0) {
-      if (isDefLine) return "bg-sage-100/70 transition-colors duration-300";
+      if (isDefLine) return "ring-2 ring-sage-400/50 rounded transition-all duration-300";
       return "opacity-40 transition-opacity duration-300";
     }
 
     // Step 1: comment flashes
     if (executionStep === 1) {
       if (isDefLine) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
-      if (isComment) return "bg-sage-100/50 transition-colors duration-300";
+      if (isComment) return "ring-2 ring-sage-300/50 rounded transition-all duration-300";
       return "opacity-40 transition-opacity duration-300";
     }
 
@@ -145,7 +153,7 @@ export function FunctionsSlide({ active }: { active: boolean }) {
     if (executionStep === 2) {
       if (isDefLine) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
       if (isComment) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
-      if (isCallLine) return "bg-pink-100/60 transition-colors duration-300";
+      if (isCallLine) return "ring-2 ring-pink-400 rounded transition-all duration-300";
       return "opacity-40 transition-opacity duration-300";
     }
 
@@ -153,8 +161,8 @@ export function FunctionsSlide({ active }: { active: boolean }) {
     if (executionStep === 3) {
       if (isCallLine) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
       if (isComment) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
-      if (isConditionLine) return "bg-pink-100/60 transition-colors duration-300";
-      if (isMatchingBranch || isMatchingElse) return "bg-pink-100/60 transition-colors duration-300";
+      if (isConditionLine) return "ring-2 ring-pink-400 rounded transition-all duration-300";
+      if (isMatchingBranch || isMatchingElse) return "ring-2 ring-pink-400 rounded transition-all duration-300";
       if (isNonMatchingBranch) return "opacity-20 transition-opacity duration-300";
       // def line (0) stays with green border
       if (lineIndex === 0) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
@@ -166,7 +174,7 @@ export function FunctionsSlide({ active }: { active: boolean }) {
       if (isDefLine) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
       if (isComment) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
       if (isCallLine) return "border-l-2 border-green-300 pl-1 transition-all duration-300";
-      if (isPrintLine) return "bg-pink-100/60 transition-colors duration-300";
+      if (isPrintLine) return "ring-2 ring-pink-400 rounded transition-all duration-300";
       return "opacity-40 transition-opacity duration-300";
     }
 
@@ -245,6 +253,8 @@ export function FunctionsSlide({ active }: { active: boolean }) {
             <Input
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
+              onFocus={() => setFocusedField("name")}
+              onBlur={() => setFocusedField(null)}
               className="border-sage-200 focus-visible:ring-sage-400"
             />
           </div>
@@ -256,6 +266,8 @@ export function FunctionsSlide({ active }: { active: boolean }) {
               <Button
                 size="sm"
                 onClick={() => handleStyleChange("hype")}
+                onMouseEnter={() => setFocusedField("style")}
+                onMouseLeave={() => setFocusedField(null)}
                 className={
                   style === "hype"
                     ? "bg-pink-500 hover:bg-pink-600 text-white"
@@ -267,6 +279,8 @@ export function FunctionsSlide({ active }: { active: boolean }) {
               <Button
                 size="sm"
                 onClick={() => handleStyleChange("sweet")}
+                onMouseEnter={() => setFocusedField("style")}
+                onMouseLeave={() => setFocusedField(null)}
                 className={
                   style === "sweet"
                     ? "bg-pink-500 hover:bg-pink-600 text-white"
@@ -360,13 +374,13 @@ export function FunctionsSlide({ active }: { active: boolean }) {
               <span className="syn-br">(</span>
               <span className="syn-str">
                 &quot;
-                <span className="bg-pink-200/40 rounded px-0.5">{displayName}</span>
+                <span className={`transition-all duration-200 ${valueHighlight("name")}`}>{displayName}</span>
                 &quot;
               </span>
               ,{" "}
               <span className="syn-str">
                 &quot;
-                <span className="bg-pink-200/40 rounded px-0.5">{style}</span>
+                <span className={`transition-all duration-200 ${valueHighlight("style")}`}>{style}</span>
                 &quot;
               </span>
               <span className="syn-br">)</span>
@@ -385,15 +399,28 @@ export function FunctionsSlide({ active }: { active: boolean }) {
 
         {/* Run button, status, and output */}
         <div>
-          <Button
-            onClick={handleRun}
-            disabled={isRunning}
-            className="gap-1.5 bg-sage-500 hover:bg-sage-600 text-white"
-            size="sm"
-          >
-            <Play className="h-3.5 w-3.5" />
-            Run Code
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={handleRun}
+              disabled={isRunning}
+              className="gap-1.5 bg-sage-500 hover:bg-sage-600 text-white"
+              size="sm"
+            >
+              <Play className="h-3.5 w-3.5" />
+              Run Code
+            </Button>
+            {executionStep !== null && !isRunning && (
+              <Button
+                onClick={resetExecution}
+                variant="outline"
+                className="gap-1.5 border-sage-300 text-sage-600 hover:bg-sage-50"
+                size="sm"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset
+              </Button>
+            )}
+          </div>
 
           {statusMessage && (
             <div className="mt-2 text-sm text-sage-500 italic animate-pulse">

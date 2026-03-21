@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { SlideLayout, Overline, Blob } from "@/components/shared/slide-layout";
 import { AnalogyBox } from "@/components/shared/analogy-box";
 import { SlideQA } from "@/components/shared/slide-qa";
-import { Play, Check } from "lucide-react";
+import { Play, Check, RotateCcw } from "lucide-react";
 
 const partyItems = ["balloons", "cake", "music", "confetti", "candles"];
 
@@ -91,22 +91,22 @@ export function LoopsSlide({ active }: { active: boolean }) {
 
     if (variant === "line") {
       if (isActive) {
-        return `${base} bg-pink-200/60 border-l-2 border-pink-400 pl-2 -ml-2 rounded`;
+        return `${base} ring-2 ring-pink-400 rounded pl-2 -ml-2`;
       }
       if (somethingActive) {
         return `${base} opacity-60 hover:opacity-90`;
       }
-      return `${base} hover:bg-pink-100/40 rounded`;
+      return `${base} hover:ring-1 hover:ring-pink-300/50 rounded`;
     }
 
     // inline
     if (isActive) {
-      return `${base} bg-pink-200/60 rounded px-0.5 -mx-0.5`;
+      return `${base} ring-2 ring-pink-400 rounded px-0.5 -mx-0.5`;
     }
     if (somethingActive) {
       return `${base} opacity-60 hover:opacity-90`;
     }
-    return `${base} hover:bg-pink-100/40 rounded px-0.5 -mx-0.5`;
+    return `${base} hover:ring-1 hover:ring-pink-300/50 rounded px-0.5 -mx-0.5`;
   };
 
   return (
@@ -146,7 +146,7 @@ export function LoopsSlide({ active }: { active: boolean }) {
             Click any highlighted part to learn what it does
           </p>
 
-          <div className="bg-[#1e1e2e] rounded-2xl p-5 font-mono text-sm leading-7 text-gray-200 select-none">
+          <div className="bg-[#1e1e2e] rounded-2xl p-5 font-mono text-sm leading-7 text-gray-200 select-none whitespace-pre-wrap">
             {/* Line 1: comment */}
             <div className="text-gray-500"># Party setup loop</div>
 
@@ -242,15 +242,31 @@ export function LoopsSlide({ active }: { active: boolean }) {
               Watch the loop run
             </h3>
 
-            <Button
-              onClick={handleRun}
-              disabled={isRunning}
-              className="gap-1.5 bg-pink-500 hover:bg-pink-600 text-white mb-4"
-              size="sm"
-            >
-              <Play className="h-3.5 w-3.5" />
-              Run Loop
-            </Button>
+            <div className="flex items-center gap-3 mb-4">
+              <Button
+                onClick={handleRun}
+                disabled={isRunning}
+                className="gap-1.5 bg-pink-500 hover:bg-pink-600 text-white"
+                size="sm"
+              >
+                <Play className="h-3.5 w-3.5" />
+                Run Loop
+              </Button>
+              {visibleItems.length > 0 && !isRunning && (
+                <Button
+                  onClick={() => {
+                    setVisibleItems([]);
+                    setActiveAnnotation(null);
+                  }}
+                  variant="outline"
+                  className="gap-1.5 border-sage-300 text-sage-600 hover:bg-sage-50"
+                  size="sm"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reset
+                </Button>
+              )}
+            </div>
 
             {(visibleItems.length > 0 || isRunning) && (
               <div className="mb-3 text-sm font-semibold text-pink-500">

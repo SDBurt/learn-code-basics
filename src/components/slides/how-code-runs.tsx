@@ -141,7 +141,7 @@ export function HowCodeRunsSlide({ active }: { active: boolean }) {
                   key={i}
                   className={`flex items-center gap-2.5 rounded-md px-2 py-1 transition-all duration-300 ${
                     isActive
-                      ? "bg-pink-100/15 border-l-2 border-pink-400"
+                      ? "ring-2 ring-pink-400 rounded"
                       : isExecuted
                         ? "border-l-2 border-green-500/50"
                         : "border-l-2 border-transparent"
